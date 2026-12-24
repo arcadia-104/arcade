@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superkonijn · Minecraft</title>
+  <style>
+    :root {
+      --achtergrond: #111;
+      --tekst: #eee;
+      --accent: #ffd54f;
+      --knop: #222;
+      --zacht: #aaa;
+    }
+
+    @font-face {
+      font-family: "Press Start 2P";
+      src: url("../starter/fonts/PressStart2P-Regular.ttf");
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 16px;
+      box-sizing: border-box;
+      background: var(--achtergrond);
+      color: var(--tekst);
+      font-family: "Press Start 2P", monospace;
+      text-align: center;
+    }
+    h1 { color: var(--accent); font-size: 24px; line-height: 1.6; }
+    h2 { color: var(--accent); font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+    p, li { font-size: 11px; line-height: 2; }
+    main { max-width: 560px; margin: 0 auto; }
+    section {
+      margin: 32px 0;
+      padding: 20px;
+      background: var(--knop);
+      border: 3px solid var(--accent);
+      text-align: left;
+    }
+    ol { padding-left: 20px; margin: 0; }
+    .adres {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    code {
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--accent);
+      word-break: break-all;
+    }
+    button, .knop {
+      font-family: inherit;
+      font-size: 10px;
+      padding: 10px 12px;
+      background: var(--achtergrond);
+      color: var(--tekst);
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .knop:hover { background: var(--accent); color: var(--achtergrond); }
+    .klein { color: var(--zacht); font-size: 9px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SUPERKONIJN</h1>
+    <p>Onze Minecraft-wereld. Spelen kan op Java én Bedrock.</p>
+
+    <section>
+      <h2>Java (pc, Mac, Linux)</h2>
+      <ol>
+        <li>Multiplayer → Add Server</li>
+        <li>Server Address:
+          <div class="adres"><code>superkonijn.arcadia104.nl</code>
+            <button type="button" data-kopieer="superkonijn.arcadia104.nl">kopieer</button></div>
+        </li>
+      </ol>
+      <p class="klein">Versie 26.3. Oudere en nieuwere versies werken meestal ook.</p>
+    </section>
+
+    <section>
+      <h2>Bedrock (telefoon, tablet, Windows)</h2>
+      <p><a class="knop" href="minecraft://?addExternalServer=Superkonijn|superkonijn.arcadia104.nl:38570">Voeg toe aan Minecraft</a></p>
+      <p>Werkt de knop niet? Spelen → Servers → Server toevoegen:</p>
+      <ol>
+        <li>Adres:
+          <div class="adres"><code>superkonijn.arcadia104.nl</code>
+            <button type="button" data-kopieer="superkonijn.arcadia104.nl">kopieer</button></div>
+        </li>
+        <li>Poort: <code>38570</code></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Switch, Xbox, PlayStation</h2>
+      <p>Consoles kunnen geen eigen servers toevoegen. Dat lossen we op met een vriend:</p>
+      <ol>
+        <li>Voeg <code>arcadia104#9817</code> toe als vriend (in Minecraft: Spelen → Vrienden → Vrienden toevoegen).</li>
+        <li>Wacht even tot het vriendschapsverzoek is geaccepteerd. Dat gaat vanzelf.</li>
+        <li>Spelen → Vrienden: kies de Superkonijn-wereld en speel mee.</li>
+      </ol>
+    </section>
+
+    <p><a href="../">← terug naar de arcade</a></p>
+  </main>
+
+  <script>
+    document.querySelectorAll("[data-kopieer]").forEach(function (knop) {
+      knop.addEventListener("click", function () {
+        var tekst = knop.getAttribute("data-kopieer");
+        var klaar = function () {
+          knop.textContent = "gekopieerd!";
+          setTimeout(function () { knop.textContent = "kopieer"; }, 1500);
+        };
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(tekst).then(klaar, function () {});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
